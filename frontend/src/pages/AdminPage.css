@@ -1,0 +1,111 @@
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.refresh-btn { font-size: 13px; }
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray-warm);
+}
+
+.stat-card strong {
+  font-size: 22px;
+  font-family: 'Noto Serif JP', serif;
+}
+
+.admin-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  background: var(--warm-white);
+  border-radius: 2px;
+  font-size: 13px;
+  color: var(--gray-warm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover { color: var(--ink); border-color: var(--gold-soft); }
+.filter-btn.active { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+
+.filter-count {
+  background: var(--red);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 10px;
+}
+
+.admin-orders { display: flex; flex-direction: column; gap: 14px; }
+
+.admin-order-card {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  border-radius: 2px;
+  padding: 18px 20px;
+}
+
+.status-border-pending { border-left-color: #c9a84c; }
+.status-border-preparing { border-left-color: var(--jade); }
+.status-border-ready { border-left-color: #155a50; }
+.status-border-delivered { border-left-color: var(--gray-warm); }
+
+.admin-actions { display: flex; align-items: center; gap: 10px; }
+
+.status-select {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  background: var(--warm-white);
+  color: var(--ink);
+  font-size: 13px;
+  font-family: inherit;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.status-select:focus { border-color: var(--gold); }
+
+.orders-empty {
+  text-align: center;
+  padding: 60px;
+  color: var(--gray-warm);
+}
+
+.orders-empty span { font-size: 40px; display: block; margin-bottom: 10px; }
+.orders-empty p { font-size: 14px; letter-spacing: 0.06em; }

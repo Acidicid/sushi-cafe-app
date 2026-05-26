@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap');
+
+:root {
+  --ink: #1a1008;
+  --ink-soft: #3d2b1a;
+  --cream: #faf6f0;
+  --paper: #f5ede0;
+  --warm-white: #fffdf9;
+  --red: #c0392b;
+  --red-deep: #922b21;
+  --red-light: #f1948a;
+  --gold: #c9a84c;
+  --gold-soft: #e8d5a3;
+  --jade: #1e7e6e;
+  --jade-light: #a8d5ce;
+  --charcoal: #2c2c2c;
+  --gray-warm: #8c7b6e;
+  --border: rgba(26,16,8,0.12);
+  --shadow: 0 4px 24px rgba(26,16,8,0.12);
+  --shadow-deep: 0 12px 48px rgba(26,16,8,0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 600;
+}
+
+a { text-decoration: none; color: inherit; }
+
+button { cursor: pointer; font-family: inherit; }
+
+input, textarea, select {
+  font-family: inherit;
+  outline: none;
+}
+
+.loading-screen {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--cream);
+  color: var(--gray-warm);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+
+.spinner {
+  width: 36px; height: 36px;
+  border: 2px solid var(--gold-soft);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--gold-soft); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ── Shared Buttons ── */
+.btn-primary {
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  padding: 12px 28px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.btn-primary:hover { background: var(--ink-soft); transform: translateY(-1px); box-shadow: var(--shadow); }
+
+.btn-red {
+  background: var(--red);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.btn-red:hover { background: var(--red-deep); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 10px 22px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { border-color: var(--ink); background: var(--paper); }
+
+/* ── Page Container ── */
+.page-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+/* ── Form Styles ── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray-warm);
+  font-weight: 500;
+}
+
+.form-group input, .form-group textarea {
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  background: var(--warm-white);
+  color: var(--ink);
+  font-size: 14px;
+  border-radius: 2px;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+}
+
+.error-msg {
+  color: var(--red);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 10px 14px;
+  background: rgba(192, 57, 43, 0.06);
+  border-left: 3px solid var(--red);
+  border-radius: 0 2px 2px 0;
+}
+
+/* ── Status Badges ── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.status-pending { background: rgba(201,168,76,0.15); color: #8a6f1c; }
+.status-preparing { background: rgba(30,126,110,0.12); color: var(--jade); }
+.status-ready { background: rgba(30,126,110,0.2); color: #155a50; }
+.status-delivered { background: rgba(26,16,8,0.08); color: var(--gray-warm); }

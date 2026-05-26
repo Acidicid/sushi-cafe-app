@@ -1,0 +1,72 @@
+.orders-list { display: flex; flex-direction: column; gap: 16px; }
+
+.order-card {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 20px 24px;
+  transition: border-color 0.2s;
+}
+
+.order-card:hover { border-color: var(--gold-soft); }
+
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  gap: 16px;
+}
+
+.order-id {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 15px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.order-date { font-size: 12px; color: var(--gray-warm); letter-spacing: 0.04em; }
+
+.order-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.order-item-tag {
+  font-size: 12px;
+  padding: 5px 10px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--ink-soft);
+}
+
+.order-meta {
+  font-size: 12px;
+  color: var(--gray-warm);
+  margin-bottom: 6px;
+  letter-spacing: 0.03em;
+}
+
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+}
+
+.order-total span { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-warm); }
+.order-total strong { font-size: 18px; font-family: 'Noto Serif JP', serif; }
+
+.orders-empty {
+  text-align: center;
+  padding: 80px;
+  color: var(--gray-warm);
+}
+.orders-empty span { font-size: 48px; display: block; margin-bottom: 12px; }
+.orders-empty p { font-size: 14px; letter-spacing: 0.06em; }
